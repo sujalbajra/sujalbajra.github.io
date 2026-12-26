@@ -1,0 +1,96 @@
+% Build: pdflatex Sujal_Bajracharya_CV.tex  (run twice)
+\documentclass[10.5pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\pdfmapfile{+SourceSansThree.map}
+\input{glyphtounicode}\pdfgentounicode=1
+\renewcommand{\sfdefault}{SourceSansThree-LF}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\headfont}{\fontfamily{AlegreyaSans-LF}\selectfont}
+\usepackage[a4paper,margin=18mm,top=14mm,bottom=13mm]{geometry}
+\usepackage{microtype,xcolor,enumitem,titlesec,needspace}
+\definecolor{accent}{HTML}{A51C3A}
+\definecolor{soft}{HTML}{5C5759}
+\usepackage[colorlinks,urlcolor=accent,pdftitle={Sujal Bajracharya: CV},pdfauthor={Sujal Bajracharya}]{hyperref}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\titleformat{\section}{\headfont\bfseries\Large\color{accent}}{}{0pt}{}[\vspace{-2pt}{\color{accent}\hrule height 0.8pt}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\setlist[itemize]{leftmargin=13pt,labelsep=5pt,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt,label={\color{accent}\textbullet}}
+% \entry{title}{date}{detail line}
+\newcommand{\entry}[3]{\Needspace{5\baselineskip}\vspace{4pt}\textbf{#1}\hfill{\color{soft}#2}\par{\color{soft}#3}\par}
+\newcommand{\me}{\textbf{S.~Bajracharya}}
+\begin{document}
+
+{\headfont\bfseries\fontsize{25}{28}\selectfont Sujal Bajracharya}\par\vspace{4pt}
+{\small\href{mailto:sujalbajracharya1@gmail.com}{sujalbajracharya1@gmail.com}\quad
+\href{https://sujalbajra.github.io/}{sujalbajra.github.io}\quad
+\href{https://github.com/sujalbajra}{github.com/sujalbajra}\quad
+\href{https://www.linkedin.com/in/sujal-bajracharya-05b524292/}{linkedin.com/in/sujal-bajracharya-05b524292}\par}\vspace{5pt}
+Research interests: temporal graph learning, information retrieval, and language technology for low-resource languages.
+
+\section{Education}
+\entry{B.Tech in Artificial Intelligence, Kathmandu University}{2022 to 2027 (expected)}{Dhulikhel, Nepal. GPA 3.88 out of 4.0.}
+
+\section{Experience}
+\entry{AI/ML Engineer, Nepurix}{November 2026 to present}{Accounting software}
+\begin{itemize}
+\item Design and build LLM workflows and agents for the company's accounting app, to automate routine money management for businesses and individuals.
+\end{itemize}
+\entry{Research Intern, Information Retrieval team, ILPRL, Kathmandu University}{July to September 2026}{Information and Language Processing Research Lab. Co-supervised by Dr.~Bal Krishna Bal and Dr.~Praveen Acharya.}
+\begin{itemize}
+\item Built benchmark datasets for ad-hoc retrieval and retrieval-augmented generation in Nepali and Nepal Bhasa.
+\item Fine-tuned BERT-based retrievers with contrastive learning, improving on traditional baselines.
+\item Built the backend of a bilingual search engine with Elasticsearch, Docker and FastAPI.
+\end{itemize}
+
+\section{Publication}
+\me, N.~Dahal, Y.~Tuladhar, Y.~R.~Pandeya. \textbf{AI-Powered Stock Forecasting: A Graph-Based Approach for NEPSE.} \textit{Journal of NAST College} 1(1--2), 22--34, 2025. \href{https://doi.org/10.3126/jonc.v1i1-2.89049}{doi:10.3126/jonc.v1i1-2.89049} \,\textbar\, \href{https://github.com/sujalbajra/Exploring-Graph-Methods-for-Stock-Forecasting}{Code}
+\begin{itemize}
+\item Turned Nepal Stock Exchange price series into visibility graphs and compared graph convolutional and graph attention networks on them. The simpler convolutional model did better.
+\end{itemize}
+
+\section{Research in preparation}
+\entry{NewaIR: an information retrieval benchmark for Nepal Bhasa (Newari)}{For SIGIR 2027}{First author.}
+\begin{itemize}
+\item Built a benchmark of 80,380 documents and 1,000 query--document pairs for an endangered language, generated with an LLM and checked by two native speakers.
+\item Compared lexical, dense, late-interaction and learned-sparse retrieval. ColBERT with mBERT reached 0.881 MAP and a fine-tuned MuRIL 0.832, against 0.731 for BM25.
+\end{itemize}
+\entry{EmerG-Net: ranking emerging research communities}{For NeurIPS, KDD or ICML}{With T.~Dhakal and A.~Shakya. Supervised by Subodha Acharya and Dipak Babu Amagain. \href{https://github.com/sujalbajra/Discovering-emerging-communities-in-graphs}{Code}}
+\begin{itemize}
+\item Built a biomedical citation graph from OpenAlex and PubMed, drawn from 31.8 million papers and 648 million citation links, and tracked its communities year by year with the Leiden algorithm.
+\item Ranked communities by future citation growth with a Temporal Graph Network and SciBERT embeddings. Forecasting 2015 from data up to 2014, pairwise ranking reached 0.858 NDCG@10, against 0.498 for a pointwise baseline.
+\end{itemize}
+\entry{Lipi: handwritten glyph dataset and few-shot benchmark for seven historical scripts of Nepal}{}{A.~Shrestha, \me, Y.~Tuladhar, K.~Kunwar, S.~Regmi, B.~K.~Bal. \href{https://github.com/ashimst/lipi}{Code} \,\textbar\, \href{https://doi.org/10.5281/zenodo.24240673}{Dataset, doi:10.5281/zenodo.24240673}}
+\begin{itemize}
+\item Helped design the study and dataset (8,175 handwritten glyphs, 327 classes), collect and extract the glyphs, and run and analyse the experiments.
+\item Trained on two scripts and tested on four unseen ones, a six-layer network reached 97.15\% 5-way 5-shot accuracy, ahead of ResNet-12 (93.64\%). On crops from damaged real artefacts it fell to 39\%.
+\end{itemize}
+
+\section{Selected projects}
+\begin{itemize}
+\item \textbf{Nepali hybrid search engine.} BM25 and dense vector search over Nepali Wikipedia in Elasticsearch, with a Devanagari text pipeline. \href{https://github.com/sujalbajra/Nepali-Search-Engine-Prototype}{Code}
+\item \textbf{RAG retrieval comparison.} Shows how BM25, TF-IDF, dense and hybrid retrieval over 10,000 MS MARCO passages change a language model's answer. \href{https://github.com/sujalbajra/MSMARCO-RAG-app}{Code}
+\item \textbf{GeoOptim.} Scores 33,000 map hexagons of the Kathmandu Valley for six kinds of business, using roads, population, terrain and 675,000 building footprints. With Aaryan Shakya. \href{https://github.com/shakyaaryan/GeoOptim}{Code}
+\item \textbf{Time Wardrobe.} Dresses the person in a photo in clothing from a chosen historical era, using segmentation masks and diffusion inpainting. With KU AI Club. \href{https://github.com/sujalbajra/Time-Wardrobe}{Code}
+\end{itemize}
+
+\section{Leadership and teaching}
+\entry{R\&D Lead, KU AI Club}{2025 to present}{Kathmandu University}
+\begin{itemize}
+\item Direct student teams on applied AI projects, and organise and teach bootcamps in Python, data science and machine learning.
+\end{itemize}
+\entry{Executive Member, AWS Student Builder Group}{2026 to present}{Kathmandu University}
+\begin{itemize}
+\item Coordinate cloud workshops and help students with S3 data pipelines, EC2 deployments and system design.
+\end{itemize}
+
+\section{Skills}
+\begin{description}[style=sameline,leftmargin=33mm,labelwidth=31mm,font=\bfseries,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item[Machine learning] Graph neural networks, dense and late-interaction retrieval, contrastive and few-shot learning, LLM workflows and agents, LLM fine-tuning, diffusion models
+\item[Libraries] PyTorch, PyTorch Geometric, Hugging Face, scikit-learn, pandas, Polars, Dask, DuckDB, FAISS, Elasticsearch, FastAPI, Pydantic, React
+\item[Programming] Python, C, C++, Julia, SQL, Bash
+\item[Infrastructure] Docker, AWS S3 and EC2, Linux, Git
+\item[Mathematics] Linear algebra, probability and statistics, calculus, optimisation, graph theory
+\item[Languages] Nepali (native), Nepal Bhasa (fluent), English (fluent)
+\end{description}
+\end{document}

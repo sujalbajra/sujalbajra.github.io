@@ -1,780 +1,578 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sujal Bajracharya — AI Research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sujal Bajracharya: temporal graphs and low-resource language technology</title>
+<meta name="description" content="Sujal Bajracharya studies AI at Kathmandu University and works on temporal graph learning and information retrieval for low-resource languages such as Nepal Bhasa." />
+<link rel="canonical" href="https://sujalbajra.github.io/" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Sujal Bajracharya" />
+<meta property="og:description" content="Temporal graph learning and search for low-resource languages. Kathmandu University." />
+<meta property="og:url" content="https://sujalbajra.github.io/" />
+<meta property="og:image" content="https://sujalbajra.github.io/photo-web.jpg" />
+<meta name="theme-color" content="#f4f5f6" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23b3203f' stroke-width='1.5' fill='none'%3E%3Cpath d='M9 10Q16 14 24 8M9 10Q13 17 12 25M24 8Q18 16 12 25'/%3E%3C/g%3E%3Ccircle cx='9' cy='10' r='6' fill='%23b3203f'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23cf9550'/%3E%3Ccircle cx='12' cy='25' r='5' fill='%236458a8'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sujal Bajracharya","url":"https://sujalbajra.github.io/","image":"https://sujalbajra.github.io/photo-web.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"Kathmandu University"},"knowsAbout":["Temporal graph learning","Graph neural networks","Information retrieval","Low-resource NLP"],"sameAs":["https://github.com/sujalbajra","https://www.linkedin.com/in/sujal-bajracharya-05b524292/"]}
+</script>
 <style>
+  /* Each colour is one community in the network and the section it belongs to.
+     The canvas script reads the --g-* values; the --t-* values are darker, for text. */
   :root{
-    --bg:#0b0f14;
-    --surface:#11161d;
-    --surface-2:#161d26;
-    --border:#212b35;
-    --border-soft:#181f27;
-    --text:#e7edf3;
-    --muted:#8a97a5;
-    --muted-2:#5c6773;
-    --green:#3ecf6e;
+    --paper:#f4f5f6; --ink:#2b2829; --soft:#5a5657; --rule:#d3d5d8;
+    --g-graphs:#b3203f;   --t-graphs:#a51b39;
+    --g-language:#6458a8; --t-language:#564a99;
+    --g-work:#5b5254;     --t-work:#4b4345;
+    --g-projects:#cf9550; --t-projects:#87560f;
+    --g-club:#cb6650;     --t-club:#a8432d;
+    --g-tools:#b7bf35;    --t-tools:#646b0c;
+    --head:'Alegreya Sans','Segoe UI',sans-serif;
+    --body:'Source Sans 3','Segoe UI',sans-serif;
+    --nav-h:58px;
+    --edge:max(24px,calc((100vw - 1320px)/2));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 62% 45%,#fff 0%,#f7f8f8 45%,#e7e9eb 100%)}
+  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+  h1,h2,h3{font-family:var(--head);line-height:1.12;text-wrap:balance}
+  a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:2px solid var(--t-graphs);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-999px;z-index:9;background:#fff;padding:10px 16px}
+  .skip:focus{left:12px;top:12px}
 
-    --tg:#2dd4bf;        /* temporal graphs & GNNs */
-    --tg-soft:rgba(45,212,191,0.10);
-    --nlp:#f0a63d;        /* low-resource language tech */
-    --nlp-soft:rgba(240,166,61,0.10);
-    --gen:#a78bfa;        /* applied & generative */
-    --gen-soft:rgba(167,139,250,0.10);
-    --exp:#60a5fa;        /* experience / applied work */
-    --exp-soft:rgba(96,165,250,0.10);
+  nav{position:sticky;top:0;z-index:3;height:var(--nav-h);padding:0 var(--edge);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--paper);border-bottom:1px solid var(--rule)}
+  nav a{text-decoration:none}
+  nav .me{font:700 19px var(--head);white-space:nowrap}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:16px}
+  nav li a{display:block;padding:8px 0;border-bottom:2px solid transparent;color:var(--soft)}
+  nav li a:hover,nav li a[aria-current]{color:var(--ink);border-color:var(--c)}
 
-    --font-display:'Source Serif 4', serif;
-    --font-body:'IBM Plex Sans', -apple-system, sans-serif;
-    --font-mono:'JetBrains Mono', monospace;
-  }
+  /* main lets the pointer through to the network; the text takes it back */
+  main{position:relative;z-index:1;pointer-events:none}
+  .hero-text,.col,.foot{pointer-events:auto}
 
-  *{box-sizing:border-box;}
-  html{background:var(--bg);}
-  body{
-    margin:0; color:var(--text);
-    font-family:var(--font-body); font-size:15px; line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
+  .hero{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:24px;padding:0 var(--edge);min-height:calc(100svh - var(--nav-h))}
+  .hero-text{align-self:center;padding:40px 0}
+  h1{font-weight:800;font-size:clamp(2.7rem,5vw,4.1rem);letter-spacing:-.02em;line-height:.98}
+  .lead{font-size:1.36rem;line-height:1.42;margin:22px 0 18px}
+  .now{color:var(--soft);max-width:44ch}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .btn{display:inline-block;padding:10px 20px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:#fff}
+  .btn:hover{background:var(--ink);color:#fff}
+  .btn.main{background:var(--t-graphs);border-color:var(--t-graphs);color:#fff}
+  .btn.main:hover{background:#871229}
+  .slot{display:flex;flex-direction:column;margin:18px 0 22px}
+  #slot{flex:1;min-height:320px}
+  .slot figcaption{font-size:14.5px;line-height:1.45;color:var(--soft);max-width:58ch;margin-left:auto}
 
-  ::selection{background:rgba(45,212,191,0.22);}
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--tg); outline-offset:3px; border-radius:2px;
-  }
+  section{padding:88px var(--edge) 40px}
+  .col{max-width:640px}
+  h2{font-weight:800;font-size:clamp(1.9rem,3.4vw,2.5rem);letter-spacing:-.012em;color:var(--t)}
+  .intro{margin-top:12px;color:var(--soft)}
+  article{margin-top:44px}
+  h3{font-weight:700;font-size:1.42rem}
+  .meta{color:var(--soft);font-size:16px;margin-top:5px}
+  article p:not(.meta),article ul,.about p{margin-top:12px}
+  article ul{padding-left:1.15em}
+  article li{margin-top:5px}
+  article li::marker{color:var(--g)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;margin-top:18px}
+  .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:2px solid var(--g);padding-top:7px}
+  .facts dd{font:700 1.6rem/1.1 var(--head);font-variant-numeric:lining-nums tabular-nums;color:var(--t)}
+  .facts dt{font-size:15px;line-height:1.35;color:var(--soft);margin-top:3px}
+  .links{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+  .links a{color:var(--t)}
+  details{margin-top:12px}
+  summary{cursor:pointer;font-weight:600;color:var(--t);width:max-content}
+  pre{margin:10px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--rule);font-size:13px;line-height:1.5;overflow-x:auto}
+  .small article{margin-top:30px}
+  .small h3{font-size:1.25rem}
+  .small article p:not(.meta){margin-top:5px}
 
-  /* ---------- FIXED BACKGROUND GRAPH ---------- */
-  #bg-graph{
-    position:fixed; inset:0; z-index:0;
-    background:var(--bg);
-    pointer-events:none;
-    overflow:hidden;
-  }
-  #bg-graph svg{width:100%; height:100%; display:block;}
-  .node{ opacity:.78; }
-  .edge{
-    fill:none; stroke-width:1; opacity:0;
-    transition:opacity .5s ease;
-  }
-  .edge.on{ opacity:.5; }
-  .edge.bridge{ stroke-dasharray:3 4; }
-  .edge.bridge.on{ opacity:.28; }
-  #bg-graph.no-motion .edge{ transition:none; }
+  .about{display:grid;grid-template-columns:190px 1fr;gap:28px;margin-top:24px}
+  .about img{width:100%;height:auto;display:block}
+  .about p:first-child{margin-top:0}
+  .skills{margin-top:32px;display:grid;grid-template-columns:max-content 1fr;gap:10px 28px}
+  .skills dt{font-weight:600}
+  .foot{padding:44px var(--edge) 64px;position:relative;z-index:1}
+  .foot h2{--t:var(--ink)}
+  .foot .links{margin-top:14px;font-size:1.1rem;--t:var(--ink)}
 
-  /* ---------- CONTENT LAYER ---------- */
-  nav, .wrap, footer{ position:relative; z-index:1; }
-
-  nav{
-    position:sticky; top:0; z-index:2;
-    background:rgba(11,15,20,0.82); backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border-soft);
+  @media(min-width:1000px){.col{width:min(640px,54vw)}}
+  @media(max-width:999px){
+    .hero{grid-template-columns:1fr;min-height:0;gap:0}
+    .hero-text{padding:36px 0 0}
+    #slot{height:min(104vw,560px);flex:none}
+    .slot figcaption{margin-left:0}
+    .col{max-width:680px;margin:0 auto}
+    section{padding-top:64px}
   }
-  .nav-inner{
-    max-width:860px; margin:0 auto; padding:0 24px;
-    height:56px; display:flex; align-items:center; justify-content:space-between;
+  @media(max-width:640px){
+    nav .me{display:none}
+    nav ul{gap:0;width:100%;justify-content:space-between;font-size:15px}
+    .lead{font-size:1.22rem}
+    .facts{gap:6px 14px}
+    .facts dd{font-size:1.35rem}
+    .facts dt{font-size:14px}
+    .about{grid-template-columns:1fr}
+    .about img{width:170px}
+    .skills{grid-template-columns:1fr;gap:0}
+    .skills dd{margin-bottom:12px}
   }
-  .nav-mark{
-    font-family:var(--font-display); font-style:italic; font-weight:600;
-    font-size:15px; color:var(--text); letter-spacing:0.01em;
-  }
-  .nav-links{list-style:none; display:flex; gap:22px; margin:0; padding:0;}
-  .nav-links a{
-    font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
-    letter-spacing:0.08em; color:var(--muted); transition:color .15s;
-  }
-  .nav-links a:hover{color:var(--text);}
-  @media (max-width:640px){ .nav-links{display:none;} }
-
-  .wrap{
-    max-width:860px; margin:0 auto; padding:0 24px;
-    background:rgba(11,15,20,0.5);
-    backdrop-filter:blur(6px) saturate(1.1);
-    border-left:1px solid var(--border-soft);
-    border-right:1px solid var(--border-soft);
-  }
-  .footer-wrap{ max-width:860px; margin:0 auto; padding:0 24px; }
-
-  section{padding:76px 0; border-bottom:1px solid var(--border-soft);}
-  .eyebrow{
-    font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
-    letter-spacing:0.14em; color:var(--muted); margin:0 0 10px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .eyebrow .num{color:var(--tg);}
-  h2.section-title{
-    font-family:var(--font-display); font-weight:600; font-size:1.6rem;
-    letter-spacing:-0.01em; margin:0 0 14px; color:var(--text);
-  }
-  .section-lede{color:var(--muted); font-size:14px; max-width:520px; margin:0 0 48px;}
-
-  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
-  .reveal.visible{opacity:1; transform:translateY(0);}
-  .rd1{transition-delay:.05s;} .rd2{transition-delay:.12s;}
-  .rd3{transition-delay:.19s;} .rd4{transition-delay:.26s;}
-
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important;}
-  }
-
-  /* ---------- HERO ---------- */
-  #hero{padding-top:64px; padding-bottom:56px;}
-  .status-line{
-    font-family:var(--font-mono); font-size:12px; color:var(--muted);
-    display:inline-flex; align-items:center; gap:8px; margin-bottom:34px;
-  }
-  .status-dot{
-    width:6px; height:6px; border-radius:50%; background:var(--green);
-    box-shadow:0 0 0 3px rgba(62,207,110,0.15);
-  }
-  h1{
-    font-family:var(--font-display); font-weight:700; font-size:clamp(2.3rem,5.4vw,3.2rem);
-    line-height:1.06; letter-spacing:-0.015em; margin:0 0 10px; color:var(--text);
-  }
-  .role-line{
-    font-family:var(--font-mono); font-size:13px; color:var(--muted); margin:0 0 26px;
-  }
-  .thesis{
-    font-size:16px; color:#c4ccd4; line-height:1.75; max-width:600px; margin:0 0 30px;
-  }
-  .thesis strong{color:var(--text); font-weight:600;}
-
-  .stat-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:34px;}
-  .stat-chip{
-    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
-    border:1px solid var(--border); border-radius:6px; padding:6px 11px;
-    background:var(--surface);
-  }
-  .stat-chip b{color:var(--text); font-weight:600;}
-
-  .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
-  .btn{
-    font-family:var(--font-mono); font-size:12.5px; font-weight:500;
-    padding:10px 18px; border-radius:7px; border:1px solid var(--border);
-    color:var(--muted); transition:border-color .15s, color .15s, background .15s;
-  }
-  .btn:hover{color:var(--text); border-color:#3a4552;}
-  .btn.primary{background:var(--tg); border-color:var(--tg); color:#0b0f14; font-weight:600;}
-  .btn.primary:hover{background:#3fe0c9;}
-
-  .legend{
-    display:flex; flex-wrap:wrap; gap:20px;
-    padding-top:18px; border-top:1px solid var(--border-soft);
-  }
-  .legend-item{
-    display:flex; align-items:center; gap:7px;
-    font-family:var(--font-mono); font-size:11px; color:var(--muted);
-  }
-  .legend-dot{width:8px; height:8px; border-radius:50%;}
-  .legend-hint{font-family:var(--font-mono); font-size:11px; color:var(--muted-2); margin-top:8px;}
-
-  /* ---------- ABOUT ---------- */
-  .about-grid{display:grid; grid-template-columns:1fr; gap:40px;}
-  @media(min-width:840px){ .about-grid{grid-template-columns:220px 1fr;} }
-  .about-grid img{border-radius:10px; border:1px solid var(--border); object-fit:cover; object-position:top;}
-  .bio p{color:#b6bfc7; line-height:1.85; margin:0 0 16px; font-size:14.5px;}
-  .bio strong{color:var(--text); font-weight:600;}
-
-  .skill-group{margin-bottom:20px;}
-  .skill-label{
-    font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase;
-    letter-spacing:0.09em; color:var(--muted-2); margin:0 0 10px;
-  }
-  .skill-tags{display:flex; flex-wrap:wrap; gap:7px;}
-  .skill-tag{
-    font-family:var(--font-mono); font-size:12px; color:var(--muted);
-    background:var(--surface-2); border:1px solid var(--border);
-    padding:5px 10px; border-radius:5px;
-  }
-
-  /* ---------- EXPERIENCE ---------- */
-  .exp-entry{
-    display:grid; grid-template-columns:1fr; gap:16px;
-    padding:30px 0; border-top:1px solid var(--border-soft);
-  }
-  .exp-entry:first-of-type{border-top:none; padding-top:0;}
-  @media(min-width:860px){
-    .exp-entry{grid-template-columns:1fr 190px; gap:34px;}
-  }
-  .exp-body{border-left:3px solid var(--exp); padding-left:18px;}
-  .exp-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:4px;}
-  .exp-head h3{
-    font-family:var(--font-display); font-weight:600; font-size:16.5px; color:var(--text);
-    margin:0; line-height:1.35;
-  }
-  .exp-badge{
-    font-family:var(--font-mono); font-size:10.5px; font-weight:600;
-    padding:2px 7px; border-radius:4px; letter-spacing:0.03em;
-    color:var(--exp); background:var(--exp-soft);
-  }
-  .exp-org{
-    font-family:var(--font-mono); font-size:12px; color:var(--muted); margin:0 0 12px;
-  }
-  .exp-desc{color:#b6bfc7; font-size:13.8px; line-height:1.8; margin:0 0 16px;}
-  .exp-list{margin:0 0 16px; padding-left:18px; color:#b6bfc7; font-size:13.8px; line-height:1.8;}
-  .exp-list li{margin-bottom:4px;}
-  .exp-tags{display:flex; flex-wrap:wrap; gap:7px;}
-  .exp-tags span{
-    font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
-    background:var(--surface-2); border:1px solid var(--border);
-    padding:3px 8px; border-radius:4px;
-  }
-  .exp-margin{
-    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
-    display:flex; flex-direction:column; gap:12px;
-    border-left:1px solid var(--border); padding-left:16px; align-self:start;
-  }
-  .exp-margin .m-val{color:var(--text); font-weight:600; font-size:13.5px; display:block; margin-bottom:2px;}
-
-  /* ---------- RESEARCH ---------- */
-  .research-entry{
-    display:grid; grid-template-columns:1fr; gap:16px;
-    padding:34px 0; border-top:1px solid var(--border-soft);
-  }
-  .research-entry:first-of-type{border-top:none; padding-top:0;}
-  @media(min-width:860px){
-    .research-entry{grid-template-columns:1fr 190px; gap:34px;}
-  }
-  .entry-body{border-left:3px solid var(--border); padding-left:18px;}
-  .entry-body.cl-tg{border-left-color:var(--tg);}
-  .entry-body.cl-nlp{border-left-color:var(--nlp);}
-
-  .entry-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:8px;}
-  .entry-head h3{
-    font-family:var(--font-display); font-weight:600; font-size:16.5px; color:var(--text);
-    margin:0; line-height:1.35;
-  }
-  .code-badge{
-    font-family:var(--font-mono); font-size:10.5px; font-weight:600;
-    padding:2px 7px; border-radius:4px; letter-spacing:0.03em;
-  }
-  .code-badge.tg{color:var(--tg); background:var(--tg-soft);}
-  .code-badge.nlp{color:var(--nlp); background:var(--nlp-soft);}
-
-  .entry-status{
-    font-family:var(--font-mono); font-size:12px; color:var(--muted); margin:0 0 12px;
-  }
-  .entry-desc{color:#b6bfc7; font-size:13.8px; line-height:1.8; margin:0 0 16px;}
-  .entry-tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px;}
-  .entry-tags span{
-    font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
-    background:var(--surface-2); border:1px solid var(--border);
-    padding:3px 8px; border-radius:4px;
-  }
-  .entry-links{display:flex; gap:8px;}
-  .entry-links a{
-    font-family:var(--font-mono); font-size:11.5px; font-weight:500;
-    padding:6px 12px; border-radius:5px; border:1px solid var(--border); color:var(--muted);
-    transition:color .15s, border-color .15s;
-  }
-  .entry-links a:hover{color:var(--text); border-color:#3a4552;}
-
-  .entry-margin{
-    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
-    display:flex; flex-direction:column; gap:12px;
-    border-left:1px solid var(--border); padding-left:16px; align-self:start;
-  }
-  .entry-margin .m-line{display:block;}
-  .entry-margin .m-val{color:var(--text); font-weight:600; font-size:13.5px; display:block; margin-bottom:2px;}
-
-  /* ---------- PROJECTS ---------- */
-  .project-grid{display:grid; grid-template-columns:1fr; gap:16px;}
-  @media(min-width:700px){ .project-grid{grid-template-columns:1fr 1fr;} }
-  .project-card{
-    background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--gen);
-    border-radius:8px; padding:22px;
-  }
-  .project-card h3{
-    font-family:var(--font-display); font-weight:600; font-size:15.5px; color:var(--text); margin:0 0 8px;
-  }
-  .project-card p{color:#b0b9c1; font-size:13.5px; line-height:1.75; margin:0 0 14px;}
-  .project-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
-  .project-tags{display:flex; flex-wrap:wrap; gap:6px;}
-  .project-tags span{
-    font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
-    background:var(--surface-2); border:1px solid var(--border); padding:3px 8px; border-radius:4px;
-  }
-  .project-foot a{font-family:var(--font-mono); font-size:11px; font-weight:600; color:var(--gen);}
-  .project-foot a:hover{opacity:.8;}
-
-  /* ---------- LEADERSHIP ---------- */
-  .lead-grid{display:grid; grid-template-columns:1fr; gap:14px;}
-  @media(min-width:700px){ .lead-grid{grid-template-columns:1fr 1fr;} }
-  .lead-card{background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:22px;}
-  .lead-org{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted-2); margin:0 0 4px;}
-  .lead-role{font-family:var(--font-display); font-weight:600; font-size:16px; color:var(--text); margin:0 0 2px;}
-  .lead-date{font-family:var(--font-mono); font-size:11.5px; color:var(--muted); margin:0 0 14px;}
-  .lead-desc{font-size:13.3px; color:#b0b9c1; line-height:1.75; margin:0;}
-
-  /* ---------- FOOTER ---------- */
-  footer{padding:56px 0 72px;}
-  .footer-label{
-    font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase;
-    letter-spacing:0.12em; color:var(--muted-2); margin:0 0 10px;
-  }
-  .citation{
-    font-family:var(--font-mono); font-size:12.5px; color:var(--muted);
-    line-height:1.6; margin:0 0 22px; max-width:520px;
-  }
-  .footer-links{display:flex; flex-wrap:wrap; gap:18px;}
-  .footer-links a{
-    font-family:var(--font-mono); font-size:12px; color:var(--muted); transition:color .15s;
-  }
-  .footer-links a:hover{color:var(--text);}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media print{#net,.slot,nav,body::before{display:none}.hero{display:block;min-height:0}section{padding:18px 0}article{break-inside:avoid}}
 </style>
 </head>
 <body>
+<a class="skip" href="#graphs">Skip to research</a>
+<canvas id="net" aria-hidden="true"></canvas>
 
-<!-- fixed background graph — sits behind everything, edges reveal as the page is scrolled -->
-<div id="bg-graph">
-  <svg id="hero-graph" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <g>
-      <!-- TG mesh -->
-      <line class="edge tg" x1="100" y1="90"  x2="250" y2="70"  stroke="var(--tg)"/>
-      <line class="edge tg" x1="250" y1="70"  x2="320" y2="180" stroke="var(--tg)"/>
-      <line class="edge tg" x1="320" y1="180" x2="260" y2="260" stroke="var(--tg)"/>
-      <line class="edge tg" x1="260" y1="260" x2="90"  y2="220" stroke="var(--tg)"/>
-      <line class="edge tg" x1="90"  y1="220" x2="100" y2="90"  stroke="var(--tg)"/>
-      <line class="edge tg" x1="260" y1="260" x2="150" y2="320" stroke="var(--tg)"/>
-      <line class="edge tg" x1="150" y1="320" x2="280" y2="400" stroke="var(--tg)"/>
-      <line class="edge tg" x1="280" y1="400" x2="100" y2="440" stroke="var(--tg)"/>
-      <line class="edge tg" x1="100" y1="440" x2="150" y2="320" stroke="var(--tg)"/>
-      <line class="edge tg" x1="150" y1="320" x2="200" y2="520" stroke="var(--tg)"/>
-      <line class="edge tg" x1="200" y1="520" x2="320" y2="600" stroke="var(--tg)"/>
-      <line class="edge tg" x1="320" y1="600" x2="140" y2="680" stroke="var(--tg)"/>
-      <line class="edge tg" x1="140" y1="680" x2="200" y2="520" stroke="var(--tg)"/>
-      <line class="edge tg" x1="90"  y1="220" x2="150" y2="320" stroke="var(--tg)"/>
-      <line class="edge tg" x1="250" y1="70"  x2="260" y2="260" stroke="var(--tg)"/>
-
-      <!-- NLP mesh -->
-      <line class="edge nlp" x1="780"  y1="80"  x2="920"  y2="60"  stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="920"  y1="60"  x2="1060" y2="100" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="1060" y1="100" x2="1120" y2="200" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="1120" y1="200" x2="1000" y2="220" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="1000" y1="220" x2="860"  y2="200" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="860"  y1="200" x2="780"  y2="80"  stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="1000" y1="220" x2="920"  y2="60"  stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="860"  y1="200" x2="780"  y2="300" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="780"  y1="300" x2="940"  y2="340" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="940"  y1="340" x2="1080" y2="330" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="1080" y1="330" x2="1000" y2="220" stroke="var(--nlp)"/>
-      <line class="edge nlp" x1="940"  y1="340" x2="860"  y2="200" stroke="var(--nlp)"/>
-
-      <!-- GEN mesh -->
-      <line class="edge gen" x1="780"  y1="500" x2="920"  y2="480" stroke="var(--gen)"/>
-      <line class="edge gen" x1="920"  y1="480" x2="1070" y2="520" stroke="var(--gen)"/>
-      <line class="edge gen" x1="1070" y1="520" x2="1120" y2="620" stroke="var(--gen)"/>
-      <line class="edge gen" x1="1120" y1="620" x2="1000" y2="650" stroke="var(--gen)"/>
-      <line class="edge gen" x1="1000" y1="650" x2="860"  y2="630" stroke="var(--gen)"/>
-      <line class="edge gen" x1="860"  y1="630" x2="780"  y2="500" stroke="var(--gen)"/>
-      <line class="edge gen" x1="1000" y1="650" x2="920"  y2="480" stroke="var(--gen)"/>
-      <line class="edge gen" x1="860"  y1="630" x2="780"  y2="700" stroke="var(--gen)"/>
-      <line class="edge gen" x1="780"  y1="700" x2="940"  y2="760" stroke="var(--gen)"/>
-      <line class="edge gen" x1="940"  y1="760" x2="1090" y2="730" stroke="var(--gen)"/>
-      <line class="edge gen" x1="1090" y1="730" x2="1000" y2="650" stroke="var(--gen)"/>
-      <line class="edge gen" x1="940"  y1="760" x2="860"  y2="630" stroke="var(--gen)"/>
-
-      <!-- bridges: interdisciplinary connections between threads -->
-      <line class="edge bridge" x1="260" y1="260" x2="860"  y2="200" stroke="#5c6773"/>
-      <line class="edge bridge" x1="280" y1="400" x2="920"  y2="480" stroke="#5c6773"/>
-      <line class="edge bridge" x1="780" y1="300" x2="780"  y2="500" stroke="#5c6773"/>
-      <line class="edge bridge" x1="320" y1="600" x2="860"  y2="630" stroke="#5c6773"/>
-    </g>
-
-    <g>
-      <!-- TG nodes -->
-      <circle class="node" cx="100" cy="90"  r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="250" cy="70"  r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="320" cy="180" r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="260" cy="260" r="5"   fill="var(--tg)"/>
-      <circle class="node" cx="90"  cy="220" r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="150" cy="320" r="5"   fill="var(--tg)"/>
-      <circle class="node" cx="280" cy="400" r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="100" cy="440" r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="200" cy="520" r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="320" cy="600" r="3.5" fill="var(--tg)"/>
-      <circle class="node" cx="140" cy="680" r="3.5" fill="var(--tg)"/>
-
-      <!-- NLP nodes -->
-      <circle class="node" cx="780"  cy="80"  r="3.5" fill="var(--nlp)"/>
-      <circle class="node" cx="920"  cy="60"  r="3.5" fill="var(--nlp)"/>
-      <circle class="node" cx="1060" cy="100" r="3.5" fill="var(--nlp)"/>
-      <circle class="node" cx="1120" cy="200" r="3.5" fill="var(--nlp)"/>
-      <circle class="node" cx="1000" cy="220" r="5"   fill="var(--nlp)"/>
-      <circle class="node" cx="860"  cy="200" r="5"   fill="var(--nlp)"/>
-      <circle class="node" cx="780"  cy="300" r="3.5" fill="var(--nlp)"/>
-      <circle class="node" cx="940"  cy="340" r="3.5" fill="var(--nlp)"/>
-      <circle class="node" cx="1080" cy="330" r="3.5" fill="var(--nlp)"/>
-
-      <!-- GEN nodes -->
-      <circle class="node" cx="780"  cy="500" r="3.5" fill="var(--gen)"/>
-      <circle class="node" cx="920"  cy="480" r="5"   fill="var(--gen)"/>
-      <circle class="node" cx="1070" cy="520" r="3.5" fill="var(--gen)"/>
-      <circle class="node" cx="1120" cy="620" r="3.5" fill="var(--gen)"/>
-      <circle class="node" cx="1000" cy="650" r="5"   fill="var(--gen)"/>
-      <circle class="node" cx="860"  cy="630" r="5"   fill="var(--gen)"/>
-      <circle class="node" cx="780"  cy="700" r="3.5" fill="var(--gen)"/>
-      <circle class="node" cx="940"  cy="760" r="3.5" fill="var(--gen)"/>
-      <circle class="node" cx="1090" cy="730" r="3.5" fill="var(--gen)"/>
-    </g>
-  </svg>
-</div>
-
-<nav>
-  <div class="nav-inner">
-    <span class="nav-mark">S. Bajracharya</span>
-    <ul class="nav-links">
-      <li><a href="#about">Background</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Experiments</a></li>
-      <li><a href="#leadership">Acknowledgments</a></li>
-      <li><a href="https://www.linkedin.com/in/sujal-bajracharya-05b524292/" target="_blank">LinkedIn</a></li>
-      <li><a href="mailto:sujalbajracharya1@gmail.com">Contact</a></li>
-    </ul>
-  </div>
+<nav aria-label="Sections">
+  <a class="me" href="#top">Sujal Bajracharya</a>
+  <ul>
+    <li style="--c:var(--g-graphs)"><a href="#graphs">Research</a></li>
+    <li style="--c:var(--g-work)"><a href="#work">Experience</a></li>
+    <li style="--c:var(--g-projects)"><a href="#projects">Projects</a></li>
+    <li style="--c:var(--g-tools)"><a href="#about">About</a></li>
+    <li style="--c:var(--ink)"><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<div class="wrap">
-
-  <!-- ============ HERO / ABSTRACT ============ -->
-  <section id="hero">
-    <div class="status-line"><span class="status-dot"></span>Open to research internships &amp; full-time AI roles</div>
-
-    <h1>Sujal Bajracharya</h1>
-    <p class="role-line">B.Tech Artificial Intelligence · Kathmandu University · Class of 2027</p>
-
-    <p class="thesis">
-      I work on <strong>graph neural networks and temporal graph learning</strong> — tracking how structure
-      in networks changes over time — and on <strong>low-resource NLP</strong>, building language technology
-      for languages most models still ignore.
-    </p>
-
-    <div class="stat-row">
-      <span class="stat-chip"><b>4.0</b> GPA</span>
-      <span class="stat-chip"><b>1</b> paper published</span>
-      <span class="stat-chip"><b>3</b> papers in preparation</span>
-      <span class="stat-chip">R&amp;D Lead, KU AI Club</span>
-    </div>
-
-    <div class="cta-row">
-      <a class="btn primary" href="https://github.com/sujalbajra" target="_blank">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/sujal-bajracharya-05b524292/" target="_blank">LinkedIn ↗</a>
-      <a class="btn" href="https://www.nepjol.info/index.php/jonc/article/view/89049" target="_blank">Published Paper ↗</a>
-      <a class="btn" href="mailto:sujalbajracharya1@gmail.com">Email</a>
-    </div>
-
-    <div class="legend">
-      <div class="legend-item"><span class="legend-dot" style="background:var(--tg)"></span>Temporal graphs &amp; GNNs</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--nlp)"></span>Low-resource language tech</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--gen)"></span>Applied &amp; generative</div>
-    </div>
-    <p class="legend-hint">— the network behind this page connects itself as you scroll —</p>
-  </section>
-
-  <!-- ============ §1 BACKGROUND ============ -->
-  <section id="about">
-    <p class="eyebrow reveal"><span class="num">§1</span> Background</p>
-    <h2 class="section-title reveal rd1">About</h2>
-
-    <div class="about-grid">
-      <div class="reveal rd1">
-        <img src="photo.png" alt="Sujal Bajracharya" />
+<main id="top">
+  <header class="hero" data-focus="all">
+    <div class="hero-text">
+      <h1>Sujal Bajracharya</h1>
+      <p class="lead">I study how networks change over time, and I build search and language tools for languages that most models leave out.</p>
+      <p class="now">Final-year B.Tech in Artificial Intelligence at Kathmandu University, GPA 3.88 out of 4.0. I am applying to graduate programmes and to AI roles in industry.</p>
+      <div class="actions">
+        <a class="btn main" href="mailto:sujalbajracharya1@gmail.com">Email me</a>
+        <a class="btn" href="cv/Sujal_Bajracharya_CV.pdf">CV</a>
+        <a class="btn" href="https://github.com/sujalbajra">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sujal-bajracharya-05b524292/">LinkedIn</a>
       </div>
+    </div>
+    <figure class="slot">
+      <div id="slot"></div>
+      <figcaption>My work as a network. Named nodes are real projects, methods and places, and so are the links between them. The unnamed ones are filler, grown by Barabási–Albert preferential attachment. Select a named node to go to it.</figcaption>
+    </figure>
+  </header>
 
-      <div>
-        <div class="bio reveal rd1">
-          <p>I am a final-year B.Tech Artificial Intelligence student at Kathmandu University, graduating in 2027, with a cumulative GPA of 4.0. My research centres on <strong>temporal graph learning</strong> and <strong>low-resource NLP</strong> — specifically, detecting and predicting emerging research communities in large-scale dynamic scholarly graphs.</p>
-          <p>I'm also drawn to the problem of building language technology for underrepresented languages. Two of my ongoing papers address this directly: one creates the first standardised IR benchmark for Nepal Bhasa, and another builds the first community-sourced character dataset for seven ancient Nepali scripts.</p>
-          <p>Outside research, I lead student teams as R&amp;D Lead of KU AI Club and coordinate cloud infrastructure workshops as an Executive Member of the AWS Student Builder Group at KU.</p>
-        </div>
+  <!-- ============ RESEARCH: TEMPORAL GRAPHS ============ -->
+  <section id="graphs" data-focus="graphs" style="--g:var(--g-graphs);--t:var(--t-graphs)">
+    <div class="col">
+      <h2>Research on graphs that change</h2>
+      <p class="intro">Finding structure in networks as they grow, from citation graphs to stock prices.</p>
 
-        <div class="reveal rd2">
-          <div class="skill-group">
-            <p class="skill-label">Core ML</p>
-            <div class="skill-tags">
-              <span class="skill-tag">Graph Neural Networks</span>
-              <span class="skill-tag">Temporal Graph Networks</span>
-              <span class="skill-tag">LLM Fine-tuning</span>
-              <span class="skill-tag">Contrastive Learning</span>
-              <span class="skill-tag">Few-shot Learning</span>
-              <span class="skill-tag">Generative AI / Diffusion</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <p class="skill-label">Frameworks</p>
-            <div class="skill-tags">
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">PyTorch Geometric</span>
-              <span class="skill-tag">Hugging Face</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Polars / Dask</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <p class="skill-label">Languages &amp; Infrastructure</p>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">C / C++</span>
-              <span class="skill-tag">Julia</span>
-              <span class="skill-tag">Bash</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">AWS S3 / EC2</span>
-              <span class="skill-tag">Linux / WSL2</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <article id="emergnet" data-node="EmerG-Net">
+        <h3>EmerG-Net: ranking emerging research communities</h3>
+        <p class="meta">In preparation, targeting NeurIPS, KDD or ICML. With Tishya Dhakal and Aaryan Shakya; supervised by Subodha Acharya and Dipak Babu Amagain.</p>
+        <p>Can we tell which research communities are about to take off before their citation counts show it? We built a biomedical citation graph from OpenAlex and PubMed, with 648 million citation links. We find communities in yearly snapshots with the Leiden algorithm and follow each one from year to year. A Temporal Graph Network with SciBERT embeddings then ranks them by how fast their citations will grow.</p>
+        <p>We tested it by forecasting 2015 from data up to 2014. Training the model to compare pairs of communities worked far better than having it predict each growth score directly.</p>
+        <dl class="facts">
+          <div><dt>papers in the source graph</dt><dd>31.8M</dd></div>
+          <div><dt>NDCG@10, pairwise ranking</dt><dd>0.858</dd></div>
+          <div><dt>NDCG@10, pointwise baseline</dt><dd>0.498</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/sujalbajra/Discovering-emerging-communities-in-graphs">Code</a></p>
+      </article>
+
+      <article id="nepse" data-node="NEPSE forecasting">
+        <h3>AI-Powered Stock Forecasting: A Graph-Based Approach for NEPSE</h3>
+        <p class="meta">Published in the Journal of NAST College 1(1–2), 22–34, 2025. S. Bajracharya, N. Dahal, Y. Tuladhar, Y. R. Pandeya.</p>
+        <p>We turn price series from the Nepal Stock Exchange into networks with a visibility-graph transform, which keeps long-memory dependencies that ordinary models tend to lose. We then compare graph convolutional and graph attention networks on them. The simpler convolutional model (GCN) did better than attention (GAT).</p>
+        <p class="links"><a href="https://doi.org/10.3126/jonc.v1i1-2.89049">Paper</a><a href="https://github.com/sujalbajra/Exploring-Graph-Methods-for-Stock-Forecasting">Code</a></p>
+        <details>
+          <summary>BibTeX</summary>
+<pre>@article{bajracharya2025nepse,
+  title   = {AI-Powered Stock Forecasting: A Graph-Based Approach for NEPSE},
+  author  = {Bajracharya, Sujal and Dahal, Nishan and Tuladhar, Yajjyu and Pandeya, Yagya Raj},
+  journal = {Journal of NAST College},
+  volume  = {1},
+  number  = {1-2},
+  pages   = {22--34},
+  year    = {2025},
+  doi     = {10.3126/jonc.v1i1-2.89049}
+}</pre>
+        </details>
+      </article>
     </div>
   </section>
 
-  <!-- ============ §2 EXPERIENCE ============ -->
-  <section id="experience">
-    <p class="eyebrow reveal"><span class="num">§2</span> Experience</p>
-    <h2 class="section-title reveal rd1">Experience</h2>
-    <p class="section-lede reveal rd2">Applied, team-based research work — as distinct from independent projects below.</p>
+  <!-- ============ RESEARCH: LANGUAGE ============ -->
+  <section id="language" data-focus="language" style="--g:var(--g-language);--t:var(--t-language)">
+    <div class="col">
+      <h2>Research on low-resource languages</h2>
+      <p class="intro">Benchmarks and datasets for Nepal Bhasa and for the historical scripts of Nepal.</p>
 
-    <div class="exp-entry reveal rd2">
-      <div class="exp-body">
-        <div class="exp-head">
-          <span class="exp-badge">RESEARCH INTERN</span>
-          <h3>Information Retrieval Team, ILPRL</h3>
-        </div>
-        <p class="exp-org">Information and Language Processing Research Lab · Kathmandu University · Jul 2026 – Sep 2026</p>
-        <p class="exp-desc">Working under Dr. Bal Krishna Bal on ad-hoc retrieval and RAG benchmarks for Nepali and Nepal Bhasa, contributing toward a SIGIR 2027 submission.</p>
-        <ul class="exp-list">
-          <li>Built benchmark datasets for ad-hoc retrieval and RAG in Nepali and Nepal Bhasa</li>
-          <li>Fine-tuned BERT-based models with contrastive learning, improving retrieval quality over traditional baselines</li>
-          <li>Built a bilingual search engine backend using Elasticsearch, Docker, and FastAPI</li>
+      <article id="newair" data-node="NewaIR">
+        <h3>NewaIR: an information retrieval benchmark for Nepal Bhasa (Newari)</h3>
+        <p class="meta">In preparation for SIGIR 2027. First author.</p>
+        <p>The first standardised retrieval benchmark for Nepal Bhasa, an endangered language of the Kathmandu Valley: 80,380 documents and 1,000 query–document pairs, generated with an LLM and checked by two native speakers. We compare lexical, dense, late-interaction and learned-sparse retrieval. Late interaction works best, and learned-sparse retrieval (SPLADE) does not beat BM25.</p>
+        <dl class="facts">
+          <div><dt>MAP, ColBERT with mBERT (best)</dt><dd>0.881</dd></div>
+          <div><dt>MAP, fine-tuned MuRIL (best single-vector)</dt><dd>0.832</dd></div>
+          <div><dt>MAP, BM25 baseline</dt><dd>0.731</dd></div>
+        </dl>
+        <p>The project also produced a 15,000-word part-of-speech corpus in CoNLL-U format.</p>
+        <p class="meta">Code and data will be released on publication.</p>
+      </article>
+
+      <article id="lipi" data-node="Lipi">
+        <h3>Lipi: a handwritten glyph dataset and few-shot benchmark for seven historical scripts of Nepal</h3>
+        <p class="meta">Manuscript in preparation; dataset and code released. A. Shrestha, S. Bajracharya, Y. Tuladhar, K. Kunwar, S. Regmi, B. K. Bal.</p>
+        <p>Few people can still read the older scripts of Nepal, and three of the seven here had no labelled character data that we could find. We collected 8,175 handwritten glyphs and asked whether a model trained on some scripts can read one it has never seen. Trained only on Brahmi and Licchavi, a small six-layer network recognises characters from four unseen scripts, and beats much larger models.</p>
+        <p>Real artefacts are much harder. On 1,267 characters cropped from stone, copper, palm leaf and woodblock prints, accuracy falls to 39%. The damage to the material is the main obstacle, more than the differences between scripts.</p>
+        <dl class="facts">
+          <div><dt>5-way 5-shot accuracy on unseen scripts</dt><dd>97.15%</dd></div>
+          <div><dt>1-shot accuracy, with LaplacianShot</dt><dd>93.07%</dd></div>
+          <div><dt>character classes in seven scripts</dt><dd>327</dd></div>
+        </dl>
+        <p>I helped design the study and dataset, collect and extract the glyphs, and run and analyse the experiments.</p>
+        <p class="links"><a href="https://github.com/ashimst/lipi">Code</a><a href="https://doi.org/10.5281/zenodo.24240673">Dataset</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="work" data-focus="work" style="--g:var(--g-work);--t:var(--t-work)">
+    <div class="col">
+      <h2>Experience</h2>
+
+      <article id="nepurix" data-node="Nepurix">
+        <h3>AI/ML Engineer, Nepurix</h3>
+        <p class="meta">Accounting software. November 2026 to present.</p>
+        <p>I am building AI into the company's accounting app. The goal is to take over the routine side of managing money, for businesses and for individuals, so they can spend their time on the parts of their work and lives that matter more.</p>
+        <p>I design and build the LLM workflows and agents behind these features.</p>
+      </article>
+
+      <article id="ilprl" data-node="ILPRL">
+        <h3>Research intern, Information Retrieval team, ILPRL</h3>
+        <p class="meta">Information and Language Processing Research Lab, Kathmandu University. July to September 2026, co-supervised by Dr. Bal Krishna Bal and Dr. Praveen Acharya.</p>
+        <ul>
+          <li>Built benchmark datasets for ad-hoc retrieval and retrieval-augmented generation in Nepali and Nepal Bhasa.</li>
+          <li>Fine-tuned BERT-based retrievers with contrastive learning, improving on traditional baselines.</li>
+          <li>Built the backend of a bilingual search engine with Elasticsearch, Docker and FastAPI.</li>
         </ul>
-        <div class="exp-tags">
-          <span>Information Retrieval</span><span>RAG</span><span>Elasticsearch</span><span>Docker</span><span>FastAPI</span><span>Contrastive Learning</span>
-        </div>
-      </div>
-      <div class="exp-margin">
-        <div class="m-line"><span class="m-val">SIGIR 2027</span>target submission</div>
-        <div class="m-line"><span class="m-val">Nepali + Nepal Bhasa</span>bilingual scope</div>
-      </div>
+      </article>
     </div>
   </section>
 
-  <!-- ============ §3 RESEARCH ============ -->
-  <section id="research">
-    <p class="eyebrow reveal"><span class="num">§3</span> Research</p>
-    <h2 class="section-title reveal rd1">Publications &amp; ongoing work</h2>
-    <p class="section-lede reveal rd2">Each entry below is a live engineering project. Status reflects where it stands today; colour marks which research thread it belongs to.</p>
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="small" data-focus="projects" style="--g:var(--g-projects);--t:var(--t-projects)">
+    <div class="col">
+      <h2>Projects</h2>
 
-    <!-- Published: NEPSE -->
-    <div class="research-entry reveal rd2">
-      <div class="entry-body cl-tg">
-        <div class="entry-head">
-          <span class="code-badge tg">TG</span>
-          <h3>AI-Powered Stock Forecasting: A Graph-Based Approach for NEPSE</h3>
-        </div>
-        <p class="entry-status">Published — Journal of NICS · NepJOL, 2025</p>
-        <p class="entry-desc">Developed a visibility-based graph transformation that converts financial time-series into structured networks capturing long-memory dependencies. Benchmarked GCN and GAT against standard baselines for price-movement prediction on NEPSE.</p>
-        <div class="entry-tags">
-          <span>Visibility Graph Transform</span><span>GCN</span><span>GAT</span><span>NEPSE</span>
-        </div>
-        <div class="entry-links">
-          <a href="https://www.nepjol.info/index.php/jonc/article/view/89049" target="_blank">Paper ↗</a>
-          <a href="https://github.com/sujalbajra/Exploring-Graph-Methods-for-Stock-Forecasting" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="entry-margin">
-        <div class="m-line"><span class="m-val">GCN &gt; GAT</span>outperforms all baselines</div>
-      </div>
-    </div>
-
-    <!-- EmerG-Net -->
-    <div class="research-entry reveal rd2">
-      <div class="entry-body cl-tg">
-        <div class="entry-head">
-          <span class="code-badge tg">TG</span>
-          <h3>EmerG-Net: Community Detection &amp; Trend Prediction on Dynamic Scholarly Graphs</h3>
-        </div>
-        <p class="entry-status">In preparation — targeting NeurIPS, KDD, or ICML</p>
-        <p class="entry-desc">Processed the full OpenAlex S3 dump (~2 TB) to build a MeSH biomedical citation graph with PubMed abstracts. Reframed emerging-trend prediction as a ranking problem. Community detection via HiT-Leiden; temporal scoring via TGN.</p>
-        <div class="entry-links">
-          <a href="https://github.com/sujalbajra/Discovering-emerging-communities-in-graphs" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="entry-margin">
-        <div class="m-line"><span class="m-val">NDCG &gt;95%</span>ranking quality</div>
-        <div class="m-line"><span class="m-val">~2 TB</span>source dataset</div>
-        <div class="m-line"><span class="m-val">TGN + HiT-Leiden</span>method</div>
-      </div>
-    </div>
-
-    <!-- Nepal Bhasa IR -->
-    <div class="research-entry reveal rd3">
-      <div class="entry-body cl-nlp">
-        <div class="entry-head">
-          <span class="code-badge nlp">NLP</span>
-          <h3>Information Retrieval for Nepal Bhasa (Newari)</h3>
-        </div>
-        <p class="entry-status">In preparation — first standardised IR benchmark for Nepal Bhasa</p>
-        <p class="entry-desc">Built a benchmark of 80K documents with custom Devanagari preprocessing and 1,000 annotated query-document pairs. Evaluated mBERT, MuRIL, GTE and fine-tuned variants. Also produced a 15K-word POS-tagged corpus in CoNLL-U format.</p>
-        <div class="entry-links">
-          <a href="https://github.com/sujalbajra/newautil" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="entry-margin">
-        <div class="m-line"><span class="m-val">MAP 0.83</span>retrieval quality</div>
-        <div class="m-line"><span class="m-val">Recall@10 &gt;0.89</span></div>
-        <div class="m-line"><span class="m-val">+46.5%</span>vs. TF-IDF</div>
-      </div>
-    </div>
-
-    <!-- Nepali Lipi -->
-    <div class="research-entry reveal rd4">
-      <div class="entry-body cl-nlp">
-        <div class="entry-head">
-          <span class="code-badge nlp">NLP</span>
-          <h3>Nepali Lipi: Few-Shot OCR for Ancient Nepali Scripts</h3>
-        </div>
-        <p class="entry-status">Preprint ready — first community-sourced dataset for seven ancient scripts</p>
-        <p class="entry-desc">Community-sourced dataset of 8,200 images across 328 classes covering Brahmi, Bhujimol, Lichhavi, Nandinagari, Tibetan, Kirat, and Maithali scripts. Evaluated Prototypical Networks, Laplacian-Shot, Relation Networks, and SimpleShot on ResNet-12.</p>
-        <div class="entry-links">
-          <a href="https://github.com/ashimst/nepali_scripts" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="entry-margin">
-        <div class="m-line"><span class="m-val">95.38%</span>5-shot accuracy</div>
-        <div class="m-line"><span class="m-val">8,200</span>images</div>
-        <div class="m-line"><span class="m-val">7</span>scripts</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ §4 EXPERIMENTS ============ -->
-  <section id="projects">
-    <p class="eyebrow reveal"><span class="num">§4</span> Experiments</p>
-    <h2 class="section-title reveal rd1">Projects</h2>
-    <p class="section-lede reveal rd2">Shipped tools, hackathon builds, and club experiments beyond research.</p>
-
-    <div class="project-grid">
-      <div class="project-card reveal rd1">
+      <article id="search" data-node="Nepali search">
+        <h3>Nepali hybrid search engine</h3>
+        <p>Combines BM25 with dense vector search over Nepali Wikipedia in Elasticsearch, with a Devanagari text pipeline and a dashboard for comparing ranking modes.</p>
+        <p class="links"><a href="https://github.com/sujalbajra/Nepali-Search-Engine-Prototype">Code</a></p>
+      </article>
+      <article id="rag" data-node="RAG comparison">
+        <h3>RAG retrieval comparison</h3>
+        <p>Runs the same question through BM25, TF-IDF, dense and hybrid retrieval over 10,000 MS MARCO passages, and shows how the choice changes the answer a language model gives.</p>
+        <p class="links"><a href="https://github.com/sujalbajra/MSMARCO-RAG-app">Code</a></p>
+      </article>
+      <article id="geooptim" data-node="GeoOptim">
+        <h3>GeoOptim</h3>
+        <p>Predicts which kinds of business suit each part of the Kathmandu Valley. It scores six categories across 33,000 map hexagons, using roads, population, terrain and 675,000 building footprints. With Aaryan Shakya.</p>
+        <p class="links"><a href="https://github.com/shakyaaryan/GeoOptim">Code</a></p>
+      </article>
+      <article id="wardrobe" data-node="Time Wardrobe">
         <h3>Time Wardrobe</h3>
-        <p>Diffusion pipeline using semantic segmentation to replace clothing with historically accurate attire from any chosen era. Combines segmentation masks with inpainting for photorealistic output.</p>
-        <div class="project-foot">
-          <div class="project-tags"><span>Stable Diffusion</span><span>Segmentation</span></div>
-          <a href="https://github.com/sujalbajra/Time-Wardrobe" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal rd2">
+        <p>Dresses the person in a photo in clothing from a chosen historical era, using segmentation masks and diffusion inpainting. Built with KU AI Club.</p>
+        <p class="links"><a href="https://github.com/sujalbajra/Time-Wardrobe">Code</a></p>
+      </article>
+      <article id="ghibli" data-node="Ghiblification">
         <h3>Ghiblification</h3>
-        <p>Image-to-image translation that transforms real photographs into Studio Ghibli's signature art style, built on Stable Diffusion. Led as R&amp;D Lead of KU AI Club.</p>
-        <div class="project-foot">
-          <div class="project-tags"><span>Stable Diffusion</span><span>img2img</span></div>
-          <a href="https://github.com/sujalbajra/Ghiblification" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal rd3">
-        <h3>Teacher Assistant Chatbot</h3>
-        <p>Prompt-engineered LLM chatbot for educators, built at the Chunjae Education AI Innovation Hackathon. Specialised system prompts handle curriculum planning, lesson design, and classroom Q&amp;A.</p>
-        <div class="project-foot">
-          <div class="project-tags"><span>LLM</span><span>Prompt Engineering</span></div>
-          <a href="https://github.com/sujalbajra/Teacher-Assistant-Chatbot" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal rd4">
+        <p>Redraws photographs in the style of Studio Ghibli with Stable Diffusion image-to-image. I led it as R&amp;D Lead of KU AI Club.</p>
+        <p class="links"><a href="https://github.com/sujalbajra/Ghiblification">Code</a></p>
+      </article>
+      <article id="teacher" data-node="Teacher's Assistant">
+        <h3>Teacher's Assistant chatbot</h3>
+        <p>Helps teachers plan lessons and write evaluation questions. Built at the Chunjae Education AI Innovation Hackathon.</p>
+        <p class="links"><a href="https://github.com/sujalbajra/Teacher-Assistant-Chatbot">Code</a></p>
+      </article>
+      <article id="hook" data-node="Hook-N-Cook">
         <h3>Hook-N-Cook</h3>
-        <p>Goal-based web scraping agent that autonomously extracts Daraz e-commerce data and recommends laptops via K-means clustering. End-to-end pipeline from scraping to ranked, explainable recommendations.</p>
-        <div class="project-foot">
-          <div class="project-tags"><span>Scraping Agent</span><span>K-means</span></div>
-          <a href="https://github.com/sujalbajra/Hook-N-Cook" target="_blank">GitHub ↗</a>
+        <p>Scrapes laptop specifications and daily prices from Daraz, then recommends the closest matches to what a buyer asks for with K-nearest neighbours.</p>
+        <p class="links"><a href="https://github.com/sujalbajra/Hook-N-Cook">Code</a></p>
+      </article>
+      <article id="earlier">
+        <h3>Earlier team and course projects</h3>
+        <ul>
+          <li><a href="https://github.com/sujalbajra/Data-Driven-Insights-and-Customer-Segmentation-for-E-Commerce-Growth">Customer segmentation</a> for an online retailer, with RFM scores, PCA, K-means and market basket analysis.</li>
+          <li><a href="https://github.com/sujalbajra/Double-Pendulum-using-Lagrangian-Equations">Double pendulum</a>: equations of motion derived with the Lagrangian method, then simulated in Python.</li>
+          <li><a href="https://github.com/BeeKay3/Tetris">Tetris</a> in C++ with SDL.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ LEADERSHIP ============ -->
+  <section id="leadership" data-focus="club" style="--g:var(--g-club);--t:var(--t-club)">
+    <div class="col">
+      <h2>Leadership and teaching</h2>
+      <article id="aiclub" data-node="KU AI Club">
+        <h3>R&amp;D Lead, KU AI Club</h3>
+        <p class="meta">2025 to present</p>
+        <p>I direct student teams on applied AI projects and took Time Wardrobe and Ghiblification from idea to deployment. I also organise and teach bootcamps in Python, data science and machine learning for university students.</p>
+      </article>
+      <article id="aws" data-node="AWS Student Builders">
+        <h3>Executive Member, AWS Student Builder Group at KU</h3>
+        <p class="meta">2026 to present</p>
+        <p>I coordinate cloud workshops on campus and work with students on S3 data pipelines, EC2 deployments and cloud system design for their research projects.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" data-focus="tools" style="--g:var(--g-tools);--t:var(--t-tools)">
+    <div class="col">
+      <h2>About</h2>
+      <div class="about">
+        <img src="photo-web.jpg" width="640" height="800" loading="lazy" alt="Sujal Bajracharya, smiling, in a dark suit and blue tie" />
+        <div>
+          <p>I am in the final year of a B.Tech in Artificial Intelligence at Kathmandu University and graduate in 2027.</p>
+          <p>Two questions run through my work. One is how communities form and grow in very large networks, and whether we can see it coming. The other is what it takes to give a language like Nepal Bhasa the search and text tools that English speakers take for granted.</p>
         </div>
       </div>
+      <dl class="skills">
+        <dt>Machine learning</dt><dd>Graph neural networks, temporal graph networks, dense and late-interaction retrieval, contrastive and few-shot learning, LLM workflows and agents, LLM fine-tuning, diffusion models</dd>
+        <dt>Libraries</dt><dd>PyTorch, PyTorch Geometric, Hugging Face, scikit-learn, pandas, Polars, Dask, DuckDB, FAISS, Elasticsearch, FastAPI, Pydantic, React</dd>
+        <dt>Languages</dt><dd>Python, C, C++, Julia, Bash</dd>
+        <dt>Infrastructure</dt><dd>Docker, AWS S3 and EC2, Linux</dd>
+      </dl>
     </div>
   </section>
+</main>
 
-  <!-- ============ §5 ACKNOWLEDGMENTS ============ -->
-  <section id="leadership" style="border-bottom:none;">
-    <p class="eyebrow reveal"><span class="num">§5</span> Acknowledgments</p>
-    <h2 class="section-title reveal rd1">Leadership</h2>
-
-    <div class="lead-grid">
-      <div class="lead-card reveal rd1">
-        <p class="lead-org">KU AI Club</p>
-        <p class="lead-role">R&amp;D Lead</p>
-        <p class="lead-date">2025 – Present</p>
-        <p class="lead-desc">Direct student research teams across applied AI projects. Managed end-to-end deployment of Time Wardrobe and Ghiblification. Organised and taught bootcamps in Python, data science, and machine learning for university students.</p>
-      </div>
-
-      <div class="lead-card reveal rd2">
-        <p class="lead-org">AWS Student Builder Group at KU</p>
-        <p class="lead-role">Executive Member</p>
-        <p class="lead-date">2026 – Present</p>
-        <p class="lead-desc">Coordinate campus cloud workshops. Collaborate on practical AWS architecture projects covering S3 data pipelines, EC2 deployments, and cloud-native system design for student research projects.</p>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<footer>
-  <div class="footer-wrap">
-    <p class="footer-label">References</p>
-    <p class="citation">Bajracharya, S. (2026). <em>Portfolio — AI Research.</em> Kathmandu University, Department of Artificial Intelligence.</p>
-    <div class="footer-links">
-      <a href="https://github.com/sujalbajra" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/sujal-bajracharya-05b524292/" target="_blank">LinkedIn</a>
-      <a href="https://www.nepjol.info/index.php/jonc/article/view/89049" target="_blank">Publication</a>
-      <a href="mailto:sujalbajracharya1@gmail.com">Email</a>
-    </div>
+<footer class="foot" id="contact">
+  <div class="col">
+    <h2>Get in touch</h2>
+    <p class="intro">I am happy to talk about graduate positions, industry roles or any of the work above.</p>
+    <p class="links"><a href="mailto:sujalbajracharya1@gmail.com">sujalbajracharya1@gmail.com</a><a href="cv/Sujal_Bajracharya_CV.pdf">CV (PDF)</a><a href="https://github.com/sujalbajra">GitHub</a><a href="https://www.linkedin.com/in/sujal-bajracharya-05b524292/">LinkedIn</a></p>
   </div>
 </footer>
 
 <script>
-  // scroll reveal for section content
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+/* ---------- The network ----------
+   Six communities, each grown by preferential attachment, laid out once with a small
+   force simulation, then drawn on a fixed canvas. Scrolling moves the camera from the
+   whole network to the community that the current section is about.
+   To add a project: add a name to its community and, if useful, a pair to LINKS. */
+(function(){
+  const canvas = document.getElementById('net'), ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // background graph: edges connect progressively as the page scrolls down,
-  // and disconnect again when scrolling back up — fully reversible
-  (function(){
-    const bg = document.getElementById('bg-graph');
-    const svg = document.getElementById('hero-graph');
-    if(!svg) return;
+  // name: [section or article id, shown in the overview?]
+  const COMMUNITIES = [
+    {key:'graphs',   at:[-330,-250], size:36, named:{'EmerG-Net':['emergnet',1],'NEPSE forecasting':['nepse',1],'OpenAlex':['emergnet'],'Temporal Graph Networks':['emergnet'],'Leiden':['emergnet'],'GCN':['nepse'],'GAT':['nepse'],'SciBERT':['emergnet'],'Visibility graphs':['nepse']}},
+    {key:'language', at:[-270, 290], size:36, named:{'NewaIR':['newair',1],'Lipi':['lipi',1],'ColBERT':['newair'],'MuRIL':['newair'],'mBERT':['newair'],'BM25':['newair'],'SPLADE':['newair'],'Prototypical Networks':['lipi'],'Conv-6':['lipi'],'LaplacianShot':['lipi']}},
+    {key:'work',     at:[ 130,-370], size:20, named:{'ILPRL':['ilprl',1],'Nepurix':['nepurix',1],'LLM agents':['nepurix'],'LLM workflows':['nepurix']}},
+    {key:'projects', at:[ 370, -70], size:34, named:{'Nepali search':['search',1],'GeoOptim':['geooptim',1],'Time Wardrobe':['wardrobe',1],'Ghiblification':['ghibli'],"Teacher's Assistant":['teacher'],'Hook-N-Cook':['hook'],'RAG comparison':['rag'],'Customer segmentation':['earlier'],'Double pendulum':['earlier'],'Tetris':['earlier']}},
+    {key:'club',     at:[ 330, 330], size:16, named:{'KU AI Club':['aiclub',1],'AWS Student Builders':['aws']}},
+    {key:'tools',    at:[  20,  -5], size:38, named:{'PyTorch':['about',1],'Python':['about'],'FastAPI':['about'],'Docker':['about'],'Elasticsearch':['about'],'Hugging Face':['about'],'React':['about'],'pandas':['about'],'scikit-learn':['about'],'PyTorch Geometric':['about'],'FAISS':['about'],'DuckDB':['about'],'Polars':['about']}}
+  ];
+  const LINKS = [
+    ['EmerG-Net','OpenAlex'],['EmerG-Net','Temporal Graph Networks'],['EmerG-Net','Leiden'],['EmerG-Net','SciBERT'],['EmerG-Net','PyTorch'],
+    ['NEPSE forecasting','GCN'],['NEPSE forecasting','GAT'],['NEPSE forecasting','Visibility graphs'],['NEPSE forecasting','PyTorch'],
+    ['NewaIR','ColBERT'],['NewaIR','MuRIL'],['NewaIR','mBERT'],['NewaIR','BM25'],['NewaIR','SPLADE'],['NewaIR','Hugging Face'],['NewaIR','PyTorch'],
+    ['Lipi','Prototypical Networks'],['Lipi','Conv-6'],['Lipi','LaplacianShot'],['Lipi','PyTorch'],
+    ['ILPRL','Elasticsearch'],['ILPRL','FastAPI'],['ILPRL','Docker'],['ILPRL','BM25'],['Nepurix','LLM agents'],['Nepurix','LLM workflows'],
+    ['Nepali search','ILPRL'],['Nepali search','Elasticsearch'],['Nepali search','BM25'],['Nepali search','Docker'],
+    ['GeoOptim','Python'],['Hook-N-Cook','Python'],['RAG comparison','BM25'],['RAG comparison','Python'],['Customer segmentation','Python'],['Double pendulum','Python'],['Teacher\'s Assistant','Python'],
+    ['EmerG-Net','PyTorch Geometric'],['EmerG-Net','DuckDB'],['EmerG-Net','Polars'],['NEPSE forecasting','PyTorch Geometric'],['NEPSE forecasting','scikit-learn'],['PyTorch','PyTorch Geometric'],
+    ['NewaIR','FAISS'],['RAG comparison','FAISS'],['RAG comparison','scikit-learn'],['GeoOptim','scikit-learn'],['GeoOptim','pandas'],['Customer segmentation','scikit-learn'],['Customer segmentation','pandas'],['Hook-N-Cook','pandas'],
+    ['Time Wardrobe','React'],['Ghiblification','React'],['Time Wardrobe','Hugging Face'],['Ghiblification','Hugging Face'],['Time Wardrobe','FastAPI'],['Ghiblification','FastAPI'],
+    ['Time Wardrobe','KU AI Club'],['Ghiblification','KU AI Club'],['OpenAlex','AWS Student Builders']
+  ];
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce) bg.classList.add('no-motion');
+  // seeded random numbers, so the network looks the same on every visit
+  let seed = 11;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-    const edges = Array.from(svg.querySelectorAll('.edge'));
-    const thresholds = edges.map((_, i) => i / (edges.length - 1));
+  /* ----- grow ----- */
+  const nodes = [], edges = [], byName = {}, seen = new Set();
+  function link(a, b, real){
+    if (a.name && b.name && !real) return;            // two named nodes are only joined by LINKS
+    const k = a.i < b.i ? a.i + '-' + b.i : b.i + '-' + a.i;
+    if (a === b || seen.has(k)) return;
+    seen.add(k); a.deg++; b.deg++; a.nb.add(b); b.nb.add(a);
+    edges.push({a, b, w: .45 + rnd() * rnd() * 1.3});
+  }
+  const pull = n => n.deg + (n.name ? 5 : .5);         // named nodes start out more attractive, so they end up as hubs
+  const attach = pool => { let r = rnd() * pool.reduce((s, n) => s + pull(n), 0); for (const n of pool) if ((r -= pull(n)) <= 0) return n; return pool[0]; };
+  COMMUNITIES.forEach((c, ci) => {
+    c.color = css.getPropertyValue('--g-' + c.key).trim(); c.nodes = [];
+    const names = Object.keys(c.named);
+    for (let k = 0; k < c.size; k++){
+      const name = names[k], a = rnd() * 6.283, d = 40 + rnd() * 90;
+      const n = {i: nodes.length, c: ci, name, go: name && c.named[name][0], hub: !!(name && c.named[name][1]), deg: 0, nb: new Set(),
+                 x: c.at[0] + Math.cos(a) * d, y: c.at[1] + Math.sin(a) * d, vx: 0, vy: 0, ph: rnd() * 6.283, born: k / c.size};
+      nodes.push(n); if (name) byName[name] = n;
+      const m = k ? (rnd() < .3 ? 1 : rnd() < .6 ? 2 : 4) : 0;
+      for (let j = 0; j < m; j++) link(n, attach(c.nodes));
+      c.nodes.push(n);
+    }
+  });
+  LINKS.forEach(([a, b]) => link(byName[a], byName[b], true));
+  for (let k = 0; k < 140; k++){                       // a few weak ties between communities
+    const a = COMMUNITIES[rnd() * 6 | 0], b = COMMUNITIES[rnd() * 6 | 0];
+    if (a !== b) link(attach(a.nodes), attach(b.nodes));
+  }
+  nodes.forEach(n => n.r = n.name ? 6 + Math.sqrt(n.deg) * 2.6 : 1.2 + Math.sqrt(n.deg) * 1.9);
 
-    function update(){
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
-      edges.forEach((edge, i) => {
-        if (progress >= thresholds[i]) edge.classList.add('on');
-        else edge.classList.remove('on');
-      });
+  /* ----- lay out ----- */
+  for (let it = 0; it < 320; it++){
+    const cool = 1 - it / 320;
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++){
+      const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 30;
+      const f = (a.r + b.r + 8) * (a.c === b.c ? 95 : 60) / d2 / Math.sqrt(d2);
+      a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+    }
+    edges.forEach(({a, b}) => {
+      const same = a.c === b.c, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+      const f = (d - (same ? 96 : 300)) / d * (same ? .011 : .001);
+      a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+    });
+    nodes.forEach(n => {
+      const [cx, cy] = COMMUNITIES[n.c].at;
+      n.vx += (cx - n.x) * .0085; n.vy += (cy - n.y) * .0085;
+      n.x += Math.max(-14, Math.min(14, n.vx)) * cool; n.y += Math.max(-14, Math.min(14, n.vy)) * cool;
+      n.vx *= .72; n.vy *= .72;
+    });
+  }
+  const box = list => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; list.forEach(n => { a = Math.min(a, n.x - n.r); b = Math.min(b, n.y - n.r); c = Math.max(c, n.x + n.r); d = Math.max(d, n.y + n.r); }); return {x: (a + c) / 2, y: (b + d) / 2, w: c - a, h: d - b}; };
+  const whole = box(nodes);
+  COMMUNITIES.forEach(c => { c.box = box(c.nodes); });
+
+  /* ----- camera ----- */
+  const slot = document.getElementById('slot'), column = document.querySelector('.col');
+  const stops = [...document.querySelectorAll('[data-focus]')].map(el => ({el, c: COMMUNITIES.findIndex(c => c.key === el.dataset.focus)}));
+  let W, H, wide, dirty = true;
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = document.documentElement.clientWidth; H = innerHeight; wide = W >= 1000;
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true;
+  }
+  const fit = (b, r, pad) => ({wx: b.x, wy: b.y, sx: r.x + r.w / 2, sy: r.y + r.h / 2, z: Math.log(Math.min((r.w - pad) / b.w, (r.h - pad * .6) / b.h, 2.1))});
+  function view(k){
+    if (!k){ const r = slot.getBoundingClientRect(); return fit(whole, {x: r.left, y: r.top, w: r.width, h: r.height}, wide ? 70 : 20); }
+    const c = COMMUNITIES[stops[k].c];
+    if (!wide) return fit(c.box, {x: 0, y: 60, w: W, h: H - 60}, 0);
+    const left = column.getBoundingClientRect().right + 40;
+    return fit(c.box, {x: left, y: 80, w: W - left - 24, h: H - 110}, Math.min(190, (W - left) * .3));
+  }
+  const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+  const weight = (k, ci) => !k || stops[k].c === ci ? 1 : .13;
+
+  /* ----- draw ----- */
+  const t0 = performance.now();                       // growth is timed from load, so a late first frame shows the full network
+  let hover = null, last = 0;
+  function draw(now){
+    let p = 0;
+    for (let k = 1; k < stops.length; k++) p += smooth((H * .7 - stops[k].el.getBoundingClientRect().top) / (H * .42));
+    const k = Math.min(Math.floor(p), stops.length - 1), k2 = Math.min(k + 1, stops.length - 1), f = p - k;
+    const A = view(k), B = view(k2), cam = {}; for (const q in A) cam[q] = mix(A[q], B[q], f);
+    const s = Math.exp(cam.z), inside = Math.min(p, 1), rs = Math.pow(s, .62) * (wide ? 1 : .92);
+    const w = COMMUNITIES.map((_, ci) => mix(weight(k, ci), weight(k2, ci), f));
+    const dim = wide ? 1 : mix(1, .09, inside), age = still ? 9 : (now - t0) / 1000;
+
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(n => {
+      const sway = still ? 0 : 2.6;
+      n.sx = (n.x - cam.wx) * s + cam.sx + Math.sin(now / 1900 + n.ph) * sway;
+      n.sy = (n.y - cam.wy) * s + cam.sy + Math.cos(now / 2300 + n.ph * 1.7) * sway;
+      n.g = smooth((age - n.born * 1.7) / .5);
+      n.sr = n.r * rs * n.g;
+      n.al = w[n.c] * dim * (hover && n !== hover && !hover.nb.has(n) ? .16 : 1);
+    });
+    COMMUNITIES.forEach(c => { c.hx = (c.box.x - cam.wx) * s + cam.sx; c.hy = (c.box.y - cam.wy) * s + cam.sy; });
+    const mx = (whole.x - cam.wx) * s + cam.sx, my = (whole.y - cam.wy) * s + cam.sy;
+
+    edges.forEach(e => {
+      const {a, b} = e, g = Math.min(a.g, b.g); if (!g) return;
+      const lo = Math.min(w[a.c], w[b.c]), hi = Math.max(w[a.c], w[b.c]), lit = hover && (a === hover || b === hover);
+      const same = a.c === b.c, C = COMMUNITIES[a.c], big = a.deg > b.deg ? a : b;
+      // bow every edge towards the middle of its community, which gives the web its scalloped outline
+      const bow = same ? .3 : .2, X = same ? C.hx : mx, Y = same ? C.hy : my;
+      const qx = mix((a.sx + b.sx) / 2, X, bow), qy = mix((a.sy + b.sy) / 2, Y, bow);
+      ctx.globalAlpha = (lo + (hi - lo) * .22) * dim * g * (lit ? .95 : hover ? .07 : same ? .72 : .46);
+      ctx.strokeStyle = COMMUNITIES[(lit ? hover : big).c].color;
+      ctx.lineWidth = e.w * (lit ? 1.5 : 1) * Math.min(1.25, Math.max(.8, s));
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.quadraticCurveTo(qx, qy, b.sx, b.sy); ctx.stroke();
+    });
+    nodes.forEach(n => {
+      if (n.sr < .2) return;
+      ctx.globalAlpha = n.al; ctx.fillStyle = COMMUNITIES[n.c].color;
+      ctx.beginPath(); ctx.arc(n.sx, n.sy, n.sr, 0, 6.284); ctx.fill();
+    });
+
+    if (wide && inside){                              // quieten whatever passes behind the text
+      const edge = column.getBoundingClientRect().right + 24, fade = ctx.createLinearGradient(edge - 90, 0, edge, 0);
+      fade.addColorStop(0, 'rgba(0,0,0,' + .68 * inside + ')'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = fade;
+      ctx.fillRect(0, 0, edge, H); ctx.globalCompositeOperation = 'source-over';
     }
 
-    let ticking = false;
-    function onScroll(){
-      if(!ticking){
-        requestAnimationFrame(() => { update(); ticking = false; });
-        ticking = true;
-      }
-    }
+    // labels: most connected first, skipping any that would collide
+    const placed = [], size = wide ? 15 : 13;
+    ctx.font = '600 ' + size + 'px "Source Sans 3","Segoe UI",sans-serif'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    nodes.filter(n => n.name).sort((a, b) => (b === hover) - (a === hover) || b.hub - a.hub || b.deg - a.deg).forEach(n => {
+      let al = n.hub ? w[n.c] : w[n.c] * inside;
+      if (hover) al = n === hover || hover.nb.has(n) ? 1 : 0;
+      al = (al - .13) / .87 * n.g * (wide ? 1 : 1 - inside);
+      if (al < .05) return;
+      const tw = ctx.measureText(n.name).width, gap = n.sr + 5;
+      const right = [n.sx + gap, n.sy], leftOf = [n.sx - gap - tw, n.sy], under = [n.sx - tw / 2, n.sy + n.sr + size * .7], over = [n.sx - tw / 2, n.sy - n.sr - size * .7];
+      const order = n.sx >= COMMUNITIES[n.c].hx ? [right, under, over, leftOf] : [leftOf, under, over, right];
+      const free = ([x, y]) => x > 6 && x + tw < W - 6 && !placed.some(q => x < q[2] && x + tw > q[0] && y - size / 2 < q[3] && y + size / 2 > q[1]);
+      const covers = ([x, y]) => nodes.reduce((m, o) => o !== n && o.sr > m && o.sx + o.sr > x && o.sx - o.sr < x + tw && Math.abs(o.sy - y) < o.sr + size * .4 ? o.sr : m, 5);
+      const spot = order.filter(free).sort((p, q) => covers(p) - covers(q))[0];   // the spot that hides the least
+      if (!spot) return;
+      const [x, y] = spot; placed.push([x - 4, y - size / 2, x + tw + 4, y + size / 2]);
+      ctx.globalAlpha = al; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(250,250,251,.92)'; ctx.strokeText(n.name, x, y);
+      ctx.fillStyle = '#2b2829'; ctx.fillText(n.name, x, y);
+    });
+    ctx.globalAlpha = 1;
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  })();
+    const here = k + (f > .5), id = stops[here].el.id;
+    document.querySelectorAll('nav li a').forEach(a => {
+      const on = a.hash === '#' + (id === 'language' ? 'graphs' : id);
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+  }
+  function frame(now){
+    if (dirty || (!still && now - last > 30)){ dirty = false; last = now; draw(now); }
+    requestAnimationFrame(frame);
+  }
+
+  /* ----- interaction ----- */
+  const touch = () => { dirty = true; };
+  const hit = e => { let best = null, bd = 1e9; nodes.forEach(n => { const d = Math.hypot(n.sx - e.clientX, n.sy - e.clientY); if (n.name && n.al > .1 && d < Math.max(n.sr + 6, 16) && d < bd){ best = n; bd = d; } }); return best; };
+  const setHover = n => { if (n !== hover){ hover = n; canvas.style.cursor = n ? 'pointer' : ''; touch(); } };
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') setHover(hit(e)); });
+  canvas.addEventListener('pointerleave', () => setHover(null));
+  canvas.addEventListener('click', e => { const n = hit(e); if (n){ setHover(null); document.getElementById(n.go).scrollIntoView(); history.replaceState(null, '', '#' + n.go); } });
+  // pointing at an entry picks out its node
+  document.querySelectorAll('[data-node]').forEach(el => {
+    el.addEventListener('mouseenter', () => { if (wide) setHover(byName[el.dataset.node]); });
+    el.addEventListener('mouseleave', () => setHover(null));
+  });
+  addEventListener('scroll', touch, {passive: true});
+  addEventListener('resize', resize);
+  if (document.fonts) document.fonts.ready.then(touch);
+  resize(); requestAnimationFrame(frame);
+})();
 </script>
-
 </body>
 </html>

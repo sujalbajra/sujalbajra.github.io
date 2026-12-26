@@ -2,26 +2,28 @@
 
 ## Project overview
 
-Single-file static portfolio site (`index.html`). No build system, no package manager, no tests, no linting, no CI.
+Single-file static portfolio site (`index.html`), served by GitHub Pages. No build system, package manager, tests, linting or CI.
 
 ## Structure
 
-- `index.html` — entire site: nav, hero, about, research, projects, leadership, footer. All styles are inline (`<style>` block + Tailwind).
-- `photo.png` / `photo.jpg` — profile photos referenced in the hero section.
+- `index.html`: the whole site. Sections: hero, research (graphs, language), experience, projects, leadership, about, contact.
+- `photo-web.jpg`: compressed portrait used on the page and in link previews.
+- `cv/`: the CV linked from the page. Edit `Sujal_Bajracharya_CV.tex`, then run `pdflatex` on it twice. Keep its facts the same as the page's, and leave out phone number and address because the repo is public.
+- `photo.png` / `photo.jpg`: full-size originals, not loaded by the page.
 
 ## Key facts
 
-- Tailwind CSS is loaded via CDN (`cdn.tailwindcss.com`). There is no `tailwind.config.js` on disk — the config is defined inline in the `<script>` tag at `index.html:8-41`.
-- Fonts (Inter, Space Grotesk) are loaded from Google Fonts.
-- Custom CSS keyframes and animations are defined in the inline `<style>` block.
-- Scroll-reveal is handled by a small `IntersectionObserver` script at the bottom of the file (`index.html:446-449`).
+- Plain CSS in one `<style>` block; no Tailwind or other framework. Fonts (Alegreya Sans, Source Sans 3) come from Google Fonts.
+- The background network is drawn on `<canvas id="net">` by the script at the bottom of `index.html`. No libraries.
+- Each section has a `data-focus` attribute naming a community. Scrolling moves the camera to that community.
+- Colours: `--g-<community>` is used for the graph, `--t-<community>` is the darker version for text.
 
 ## Conventions
 
-- All edits go directly into `index.html`. There are no partials, templates, or components.
-- Color palette and design tokens are defined in the Tailwind config object inline — update them there, not in a separate config file.
-- Card status pills use classes `pill-published`, `pill-progress`, `pill-ready` (defined in the `<style>` block).
+- All edits go directly into `index.html`.
+- To add a project: add an `<article id="..." data-node="Name">`, add `'Name':['article-id']` to its community in `COMMUNITIES` (append `,1` to label it in the overview), and list its real connections in `LINKS`.
+- Only add links to `LINKS` that are true. The page tells visitors that links between named nodes are real.
 
 ## No dev commands
 
-There are no build, lint, or test commands. Preview by opening `index.html` in a browser.
+Preview by opening `index.html` in a browser.
